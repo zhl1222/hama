@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蛤蟆先生的心灵小探索</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F59E0B',
+                        secondary: '#10B981',
+                        neutral: '#F3F4F6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-shadow {
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-emerald-50 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white rounded-2xl card-shadow overflow-hidden">
+        <!-- 头部插画 -->
+        <div class="w-full bg-amber-100 p-6 text-center">
+            <img src="https://aka.doubaocdn.com/s/TH7C1wHBH5" alt="苍鹭医生与蛤蟆先生" class="mx-auto h-48 rounded-lg shadow-md">
+            <h1 class="mt-4 text-2xl font-bold text-gray-800 text-shadow">蛤蟆先生的心灵小探索</h1>
+            <p class="text-gray-600 mt-2">跟着苍鹭医生，一起探索你的内心世界</p>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="p-8">
+            <!-- 步骤指示器 -->
+            <div class="flex justify-between mb-8">
+                <div id="step1-indicator" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">1</div>
+                    <span class="text-xs mt-1 text-gray-500">出发</span>
+                </div>
+                <div class="flex-1 flex items-center">
+                    <div class="h-1 w-full bg-gray-200 rounded">
+                        <div id="progress-bar" class="h-1 bg-primary rounded transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div id="step2-indicator" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-bold">2</div>
+                    <span class="text-xs mt-1 text-gray-500">情绪</span>
+                </div>
+                <div class="flex-1 flex items-center">
+                    <div class="h-1 w-full bg-gray-200 rounded"></div>
+                </div>
+                <div id="step3-indicator" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-bold">3</div>
+                    <span class="text-xs mt-1 text-gray-500">状态</span>
+                </div>
+                <div class="flex-1 flex items-center">
+                    <div class="h-1 w-full bg-gray-200 rounded"></div>
+                </div>
+                <div id="step4-indicator" class="flex flex-col items-center">
+                    <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-sm font-bold">4</div>
+                    <span class="text-xs mt-1 text-gray-500">结果</span>
+                </div>
+            </div>
+
+            <!-- 步骤1：咨询的开始 -->
+            <div id="step1" class="step-content">
+                <div class="mb-6">
+                    <div class="flex items-start mb-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-user-md text-emerald-600"></i>
+                        </div>
+                        <div class="bg-emerald-50 rounded-lg p-4 text-gray-700">
+                            <p class="font-medium">苍鹭医生：</p>
+                            <p class="mt-1">你好，蛤蟆。很高兴见到你。我想问你一个问题，<strong>你今天是为谁而来的？</strong></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="selectAnswer1('friend')" class="w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-amber-50 hover:border-primary transition-all">
+                        我的朋友们，他们说我状态不好，让我来的
+                    </button>
+                    <button onclick="selectAnswer1('myself')" class="w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-amber-50 hover:border-primary transition-all">
+                        为了我自己，我想弄清楚我到底怎么了
+                    </button>
+                </div>
+            </div>
+
+            <!-- 步骤2：情绪温度计 -->
+            <div id="step2" class="step-content hidden">
+                <div class="mb-6">
+                    <div class="flex items-start mb-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-user-md text-emerald-600"></i>
+                        </div>
+                        <div class="bg-emerald-50 rounded-lg p-4 text-gray-700">
+                            <p class="font-medium">苍鹭医生：</p>
+                            <p class="mt-1">很好，这是个好的开始。现在，假设我们有一个情绪温度计。</p>
+                            <p class="mt-1">1分代表非常糟糕，甚至想过放弃；10分代表非常愉悦，充满活力。</p>
+                            <p class="mt-1">你现在，给自己打几分呢？</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-4">
+                    <input type="range" min="1" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary" id="mood-slider" oninput="updateMoodLabel()">
+                    <div class="flex justify-between text-xs text-gray-500 mt-2">
+                        <span>1分: 非常糟糕</span>
+                        <span id="mood-label" class="font-bold text-primary text-lg">5分</span>
+                        <span>10分: 非常愉悦</span>
+                    </div>
+                </div>
+                <div class="mt-8 text-center">
+                    <button onclick="nextStep()" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all">
+                        继续 <i class="fa fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 步骤3：自我状态测试 -->
+            <div id="step3" class="step-content hidden">
+                <div class="mb-6">
+                    <div class="flex items-start mb-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fa fa-user-md text-emerald-600"></i>
+                        </div>
+                        <div class="bg-emerald-50 rounded-lg p-4 text-gray-700">
+                            <p class="font-medium">苍鹭医生：</p>
+                            <p class="mt-1">我明白了。那我们来想象一个场景：</p>
+                            <p class="mt-1">你的好朋友最近来找你，他说："你最近看起来不太对劲，是不是遇到什么事了？"</p>
+                            <p class="mt-1">听到这话，你的第一反应是？</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="selectState('child')" class="w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-amber-50 hover:border-primary transition-all">
+                        <span class="font-medium">👶 儿童自我状态</span>
+                        <p class="text-sm text-gray-500 mt-1">"我没事的，你别担心啦，我很好！" (其实心里很难受，但习惯性讨好)</p>
+                    </button>
+                    <button onclick="selectState('parent')" class="w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-amber-50 hover:border-primary transition-all">
+                        <span class="font-medium">👨‍⚖️ 父母自我状态</span>
+                        <p class="text-sm text-gray-500 mt-1">"你凭什么这么说我？我自己的事不用你管！" (带着批判和防御)</p>
+                    </button>
+                    <button onclick="selectState('adult')" class="w-full text-left p-4 border border-gray-200 rounded-lg hover:bg-amber-50 hover:border-primary transition-all">
+                        <span class="font-medium">🧑💼 成人自我状态</span>
+                        <p class="text-sm text-gray-500 mt-1">"谢谢你这么关心我，其实我最近确实有点困扰，能和你聊聊吗？"</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 步骤4：结果反馈 -->
+            <div id="step4" class="step-content hidden">
+                <div class="text-center mb-6">
+                    <div id="result-icon" class="w-20 h-20 rounded-full bg-primary/20 mx-auto flex items-center justify-center text-4xl">
+                        🎯
+                    </div>
+                    <h2 class="text-xl font-bold mt-4 text-gray-800" id="result-title">探索完成！</h2>
+                    <p class="text-gray-600 mt-2" id="result-desc">这是苍鹭医生给你的小提示</p>
+                </div>
+
+                <div class="bg-neutral rounded-xl p-6 mb-6">
+                    <h3 class="font-bold text-gray-800 mb-3">苍鹭医生的话：</h3>
+                    <div id="result-content" class="text-gray-700 space-y-3">
+                        <!-- 动态内容 -->
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="restartGame()" class="px-6 py-2 border border-primary text-primary rounded-lg hover:bg-primary/10 transition-all">
+                        <i class="fa fa-refresh mr-1"></i> 再玩一次
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let gameData = {
+            isVoluntary: false,
+            moodScore: 5,
+            selfState: ''
+        };
+
+        // 更新情绪标签
+        function updateMoodLabel() {
+            const slider = document.getElementById('mood-slider');
+            const label = document.getElementById('mood-label');
+            label.textContent = slider.value + '分';
+            gameData.moodScore = parseInt(slider.value);
+        }
+
+        // 第一步答案
+        function selectAnswer1(type) {
+            gameData.isVoluntary = (type === 'myself');
+            nextStep();
+        }
+
+        // 选择状态
+        function selectState(state) {
+            gameData.selfState = state;
+            showResult();
+            nextStep();
+        }
+
+        // 下一步
+        function nextStep() {
+            // 隐藏当前步骤
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            // 更新指示器
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.remove('bg-primary', 'text-white');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.add('bg-gray-200', 'text-gray-500');
+            
+            currentStep++;
+            
+            // 更新进度条
+            document.getElementById('progress-bar').style.width = `${(currentStep-1) * 33}%`;
+            
+            // 显示新步骤
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+            // 更新新指示器
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.remove('bg-gray-200', 'text-gray-500');
+            document.getElementById(`step${currentStep}-indicator`).querySelector('div').classList.add('bg-primary', 'text-white');
+        }
+
+        // 显示结果
+        function showResult() {
+            const icon = document.getElementById('result-icon');
+            const title = document.getElementById('result-title');
+            const content = document.getElementById('result-content');
+            
+            let stateName, stateDesc, stateTip;
+            
+            switch(gameData.selfState) {
+                case 'child':
+                    stateName = '儿童自我状态';
+                    stateDesc = '你现在处在「儿童自我状态」里，这时候的你，会复刻童年时的行为模式，习惯性地讨好、顺从，或者用情绪来应对问题。';
+                    stateTip = '苍鹭想告诉你：情绪没有对错，但是你不需要一直扮演那个“懂事的孩子”。你可以试着停下来，问问自己：“我现在真实的感受是什么？”';
+                    icon.innerHTML = '👶';
+                    icon.classList.remove('bg-emerald-100', 'bg-red-100');
+                    icon.classList.add('bg-blue-100');
+                    break;
+                case 'parent':
+                    stateName = '父母自我状态';
+                    stateDesc = '你现在处在「父母自我状态」里，这时候的你，会像你小时候的父母一样，用批判、挑剔的眼光看待自己和别人，带着防御和指责。';
+                    stateTip = '苍鹭想告诉你：没有人想要批判你，你也不需要一直竖起防御的墙。试着放下那些“应该”和“必须”，看看你真正想要的是什么。';
+                    icon.innerHTML = '👨‍⚖️';
+                    icon.classList.remove('bg-emerald-100', 'bg-blue-100');
+                    icon.classList.add('bg-red-100');
+                    break;
+                case 'adult':
+                    stateName = '成人自我状态';
+                    stateDesc = '太棒了！你处在「成人自我状态」里。这时候的你，能够用理性而不是情绪来处理问题，你能为自己负责，也能真实地表达自己。';
+                    stateTip = '苍鹭想告诉你：这就是我们想要到达的地方。只有在成人状态里，我们才能学到新知识，解决新问题，真正地成长。继续保持这份觉察吧！';
+                    icon.innerHTML = '🧑💼';
+                    icon.classList.remove('bg-blue-100', 'bg-red-100');
+                    icon.classList.add('bg-emerald-100');
+                    break;
+            }
+
+            let moodDesc = '';
+            if(gameData.moodScore <= 3) {
+                moodDesc = `<p>关于你的情绪：你现在的情绪分是 <strong>${gameData.moodScore}分</strong>，看起来你最近确实遇到了一些很难熬的事。没关系，就像蛤蟆一样，承认痛苦，就是改变的开始。</p>`;
+            } else if(gameData.moodScore <= 6) {
+                moodDesc = `<p>关于你的情绪：你现在的情绪分是 <strong>${gameData.moodScore}分</strong>，不算太糟，但也没有很开心。很多时候我们都处在这样的中间地带，试着多关注一下自己的感受。</p>`;
+            } else {
+                moodDesc = `<p>关于你的情绪：你现在的情绪分是 <strong>${gameData.moodScore}分</strong>，看起来你最近状态很不错！继续保持这份对自己的觉察哦。</p>`;
+            }
+
+            let voluntaryDesc = '';
+            if(gameData.isVoluntary) {
+                voluntaryDesc = `<p>还有，你是为了自己而来的，这非常重要！心理咨询是一个自发的过程，只有当你想要为自己改变的时候，改变才会真的发生。</p>`;
+            } else {
+                voluntaryDesc = `<p>对了，一开始你说你是为了朋友而来。其实没关系，很多人都是这样开始的。但慢慢的，你会发现，当你开始为自己而改变的时候，一切都会不一样。</p>`;
+            }
+
+            content.innerHTML = `
+                <p>你刚刚完成了一次小小的心灵探索，你现在的状态是：<strong>${stateName}</strong></p>
+                <p>${stateDesc}</p>
+                <p class="italic text-emerald-700">${stateTip}</p>
+                <hr class="my-4">
+                ${moodDesc}
+                ${voluntaryDesc}
+                <hr class="my-4">
+                <p class="text-sm text-gray-500">记住苍鹭说的：<em>能帮你的人，只有你自己。</em></p>
+            `;
+
+            title.textContent = `你的状态是：${stateName}`;
+        }
+
+        // 重新开始
+        function restartGame() {
+            currentStep = 1;
+            gameData = {
+                isVoluntary: false,
+                moodScore: 5,
+                selfState: ''
+            };
+
+            // 重置所有步骤
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('step1').classList.remove('hidden');
+
+            // 重置指示器
+            document.querySelectorAll('[id$="-indicator"] div').forEach((el, index) => {
+                if(index === 0) {
+                    el.classList.remove('bg-gray-200', 'text-gray-500');
+                    el.classList.add('bg-primary', 'text-white');
+                } else {
+                    el.classList.remove('bg-primary', 'text-white');
+                    el.classList.add('bg-gray-200', 'text-gray-500');
+                }
+            });
+
+            // 重置进度条
+            document.getElementById('progress-bar').style.width = '0%';
+
+            // 重置滑块
+            document.getElementById('mood-slider').value = 5;
+            updateMoodLabel();
+        }
+    </script>
+</body>
+</html>
